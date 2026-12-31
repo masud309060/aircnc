@@ -12,6 +12,7 @@ const Bookings = ({ user }) => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingId, setDeletingId] = useState('');
 
   const fetchBookings = useCallback(async () => {
     if (!user?.email) {
@@ -39,6 +40,23 @@ const Bookings = ({ user }) => {
   useEffect(() => {
     fetchBookings();
   }, [fetchBookings]);
+
+  const handleCancelBooking = async (bookingId) => {
+    setDeletingId(bookingId);
+    try {
+      const res = await fetch(`${API_URL}/api/booking/${bookingId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        throw new Error('Failed to cancel booking');
+      }
+      setBookings((prev) => prev.filter((item) => item._id !== bookingId));
+    } catch (err) {
+      setError(err.message || 'Could not cancel booking');
+    } finally {
+      setDeletingId('');
+    }
+  };
 
   return (
     <div className="bookings_page">
@@ -85,7 +103,7 @@ const Bookings = ({ user }) => {
             <p className="text-secondary mb-3">
               When you book a stay on Aircnc, it will appear right here.
             </p>
-            <Link to="/hotel" className="btn-gradiant text-white d-inline-block">
+            <Link to="/hotel" className="btn-gradiant">
               Find a Stay
             </Link>
           </div>
@@ -95,9 +113,19 @@ const Bookings = ({ user }) => {
               <Col md={6} lg={4} key={booking._id}>
                 <div className="booking_card">
                   <div>
-                    <span className="booking_badge">
-                      <i className="fas fa-check-circle"></i> Confirmed
-                    </span>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <span className="booking_badge">
+                        <i className="fas fa-check-circle"></i> Confirmed
+                      </span>
+                      <button
+                        type="button"
+                        disabled={deletingId === booking._id}
+                        onClick={() => handleCancelBooking(booking._id)}
+                        className="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-semibold"
+                      >
+                        {deletingId === booking._id ? 'Cancelling...' : 'Cancel'}
+                      </button>
+                    </div>
                     <h5 className="fw-bold mt-3 mb-1">
                       {booking.hotel?.[0]?.title || 'Reserved Stay'}
                     </h5>
@@ -147,4 +175,3 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps)(Bookings);
-
