@@ -1,6 +1,6 @@
 import React from "react";
 import "./Header.css";
-import { Nav, Navbar } from "react-bootstrap";
+import { Container, Nav, Navbar } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { signOut } from "../../redux/Actions/authenticationActions";
 import { connect } from "react-redux";
@@ -11,7 +11,8 @@ const Header = ({ loggedInUser, signOut }) => {
 
   return (
     <div className="header">
-      <Navbar expand="lg">
+      <Container>
+        <Navbar expand="lg">
         <Navbar.Brand as={Link} to="/">
           <h1 className="text-gradiant mb-0">Aircnc</h1>
         </Navbar.Brand>
@@ -53,7 +54,8 @@ const Header = ({ loggedInUser, signOut }) => {
             )}
           </Nav>
         </Navbar.Collapse>
-      </Navbar>
+        </Navbar>
+      </Container>
     </div>
   );
 };

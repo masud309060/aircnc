@@ -62,9 +62,7 @@ const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
 
   return (
     <div className="apartment">
-      <Container>
-        <SecondaryHeader />
-      </Container>
+      <SecondaryHeader />
       {match ? (
         <>
           <div className="apartment_header_img mb-3">

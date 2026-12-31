@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 import Home from './components/Home/Home';
 import PrivateRoute from './components/Login/PrivateRoute';
+import Footer from './components/Footer/Footer';
 import { authStateChange } from './redux/Actions/authenticationActions';
 
 const Hotels = lazy(() => import('./components/Hotels/Hotels'));
@@ -29,7 +30,7 @@ const NotFound = () => (
     <p className="text-secondary mb-4">
       The page you&apos;re looking for doesn&apos;t exist.
     </p>
-    <Link to="/" className="btn-gradiant text-white">
+    <Link to="/" className="btn-gradiant">
       Back to Home
     </Link>
   </div>
@@ -43,32 +44,37 @@ function App() {
   }, [dispatch]);
 
   return (
-    <Router className="app">
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/hotel" element={<Hotels />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/apartment/:hotel_id" element={<Apartment />} />
-          <Route
-            path="/order-process"
-            element={
-              <PrivateRoute>
-                <OrderProcess />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="/bookings"
-            element={
-              <PrivateRoute>
-                <Bookings />
-              </PrivateRoute>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+    <Router>
+      <div className="d-flex flex-column min-vh-100">
+        <main className="flex-grow-1">
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/hotel" element={<Hotels />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/apartment/:hotel_id" element={<Apartment />} />
+              <Route
+                path="/order-process"
+                element={
+                  <PrivateRoute>
+                    <OrderProcess />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/bookings"
+                element={
+                  <PrivateRoute>
+                    <Bookings />
+                  </PrivateRoute>
+                }
+              />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
     </Router>
   );
 }

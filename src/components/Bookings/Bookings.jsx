@@ -65,9 +65,7 @@ const Bookings = ({ user }) => {
 
   return (
     <div className="bookings_page">
-      <div className="container">
-        <Header />
-      </div>
+      <Header />
       <Container className="mt-4">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import './SecondaryHeader.css';
-import { Nav, Navbar } from 'react-bootstrap';
+import { Container, Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { signOut } from '../../redux/Actions/authenticationActions';
@@ -12,7 +12,8 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
 
   return (
     <div className="header">
-      <Navbar expand="lg">
+      <Container>
+        <Navbar expand="lg">
         <Navbar.Brand as={Link} to="/">
           <h1 className="text-gradiant mb-0">Aircnc</h1>
         </Navbar.Brand>
@@ -57,7 +58,8 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
             )}
           </Nav>
         </Navbar.Collapse>
-      </Navbar>
+        </Navbar>
+      </Container>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './Hotels.css';
-import { Col, Row } from 'react-bootstrap';
+import { Col, Container, Row } from 'react-bootstrap';
 import SecondaryHeader from '../Header/SecondaryHeader';
 import Map from '../Map/Map';
 import HotelCard from './HotelCard';
@@ -54,8 +54,9 @@ const Hotels = ({ hotels, fetchHotels }) => {
   };
 
   return (
-    <div className="hotels container">
+    <>
       <SecondaryHeader />
+      <Container className="hotels">
       <Row>
         <Col sm={12} md={6}>
           <div className="hotels_header">
@@ -155,7 +156,8 @@ const Hotels = ({ hotels, fetchHotels }) => {
           <Map />
         </Col>
       </Row>
-    </div>
+      </Container>
+    </>
   );
 };
 

@@ -81,8 +81,8 @@ const OrderProcess = ({ hotels, authentication }) => {
 
   return (
     <div className="order_process_page">
+      <SecondaryHeader />
       <Container>
-        <SecondaryHeader />
         <TabBar process={process} setProcess={setProcess} />
         <Row className="g-4 align-items-start">
           <Col md={7}>
