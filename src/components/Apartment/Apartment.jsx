@@ -1,13 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Apartment.css";
 import SecondaryHeader from "../Header/SecondaryHeader";
 import { Col, Container, Row } from "react-bootstrap";
 import ReserveForm from "../ReserveForm/ReserveForm";
 import { connect } from "react-redux";
+import { useParams } from "react-router-dom";
+import { fetchHotels, handleSelectHotel } from "../../redux/Actions/hotelsAction";
 
-const Apartment = ({ hotels, userData }) => {
-  const match = hotels.selectedHotel;
+const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
+  const { hotel_id } = useParams();
 
+  useEffect(() => {
+    if (!hotels.hotels || hotels.hotels.length === 0) {
+      fetchHotels();
+    }
+  }, [hotels.hotels, fetchHotels]);
+
+  const match =
+    hotels.selectedHotel && String(hotels.selectedHotel._id) === String(hotel_id)
+      ? hotels.selectedHotel
+      : (hotels.hotels || []).find((h) => String(h._id) === String(hotel_id));
+
+  useEffect(() => {
+    if (match && hotels.selectedHotel?._id !== match._id) {
+      handleSelectHotel(match);
+    }
+  }, [match, hotels.selectedHotel, handleSelectHotel]);
 
   const featureList = [
     {
@@ -33,13 +51,12 @@ const Apartment = ({ hotels, userData }) => {
       name: "Rowdra is a Superhost ",
       image: "/images/single-01.png",
       description:
-        "Superhosts are experienced, highly rated hosts who <br/> are committed to providing great stays for guests.",
+        "Superhosts are experienced, highly rated hosts who are committed to providing great stays for guests.",
     },
   ];
 
   return (
     <div className="apartment">
-      <p>dihan abir</p>
       <Container>
         <SecondaryHeader />
       </Container>
@@ -48,7 +65,7 @@ const Apartment = ({ hotels, userData }) => {
           <div className="apartment_header_img mb-3">
             <img
               src="/images/photo-1560347876-aeef00ee58a1.jpeg"
-              alt="demo aparment images"
+              alt="demo apartment"
             />
             <img src={match.image} alt={match.title} />
           </div>
@@ -58,10 +75,10 @@ const Apartment = ({ hotels, userData }) => {
                 <div className="apartment_header">
                   <h4>{match.title}</h4>
                   <div className="d-flex flex-column align-items-center">
-                    {userData?.user.photoURL ? (
+                    {userData?.user?.photoURL ? (
                       <img
                         src={userData.user.photoURL}
-                        alt={userData.user.name}
+                        alt={userData.user.displayName || "user"}
                       />
                     ) : (
                       <img
@@ -70,12 +87,13 @@ const Apartment = ({ hotels, userData }) => {
                       />
                     )}
                     <span style={{ marginBottom: "-2rem" }}>
-                      {userData?.user.displayName}
+                      {userData?.user?.displayName || "Host"}
                     </span>
                   </div>
                 </div>
                 <div className="apartment_search_info">
-                  <strong>Dhaka, Bangladesh</strong> <br />
+                  <strong>{hotels.searchItem?.location || "Dhaka, Bangladesh"}</strong>{" "}
+                  <br />
                   <span>{`${match.guest} guests ${match.bedroom} bedrooms ${match.bed} beds ${match.bath} baths`}</span>
                 </div>
                 <div className="apartment_feature_list">
@@ -104,12 +122,6 @@ const Apartment = ({ hotels, userData }) => {
                     dolorum nemo inventore id. Odio adipisci quo suscipit
                     cupiditate ratione recusandae. Corrupti ducimus.
                   </p>
-                  <p>
-                    assumenda temporibus facilis. Blanditiis provident minima
-                    aliquam culpa consectetur. Repellat soluta consectetur enim
-                    accusamus sed dolor in corporis id earum voluptas modi magni
-                    fugit non, debitis officia alias perferendis vel.
-                  </p>
                   <strong>
                     <span>Read more about the space </span>
                     <i className="fas fa-chevron-down"></i>
@@ -137,7 +149,9 @@ const Apartment = ({ hotels, userData }) => {
           </Container>
         </>
       ) : (
-        " "
+        <Container className="py-5 text-center">
+          <p>{hotels.loading ? "Loading apartment details..." : "Apartment not found."}</p>
+        </Container>
       )}
     </div>
   );
@@ -150,4 +164,11 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps)(Apartment);
+const mapDispatchToProps = (dispatch) => {
+  return {
+    fetchHotels: () => dispatch(fetchHotels()),
+    handleSelectHotel: (hotel) => dispatch(handleSelectHotel(hotel)),
+  };
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(Apartment);

@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
 import './Payment.css';
-import { FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import {
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup,
+} from '@mui/material';
+import { Alert } from 'react-bootstrap';
 
-const Payment = ({process, setProcess}) => {
+const Payment = ({ onConfirmPayment, loading, error }) => {
   const [value, setValue] = useState('credit');
 
   const handleChange = (event) => {
@@ -12,42 +18,83 @@ const Payment = ({process, setProcess}) => {
   return (
     <div className="payment">
       <h5>Payment Section </h5>
+      {error && (
+        <Alert variant="danger" className="py-2">
+          {error}
+        </Alert>
+      )}
       <div className="payment_area">
         <div className="payment_credit_header">
           <FormControl component="fieldset">
-            <RadioGroup aria-label="gender" name="gender1" value={value} onChange={handleChange}>
-              <FormControlLabel value="credit" control={<Radio />} label="Credit" />
+            <RadioGroup
+              aria-label="payment-method"
+              name="payment-method"
+              value={value}
+              onChange={handleChange}
+            >
+              <FormControlLabel
+                value="credit"
+                control={<Radio />}
+                label="Credit"
+              />
             </RadioGroup>
           </FormControl>
           <div className="payment_credit_header_img">
-            <img src="http://pngimg.com/uploads/mastercard/mastercard_PNG23.png" alt="master cart"/>
-            <img src="https://pngimg.com/uploads/visa/visa_PNG3.png" alt="visa cart"/>
-            <img src="https://png.pngitem.com/pimgs/s/654-6543054_logo-american-express-icon-png-transparent-png.png" alt="american express cart"/>
+            <img
+              src="http://pngimg.com/uploads/mastercard/mastercard_PNG23.png"
+              alt="mastercard"
+            />
+            <img
+              src="https://pngimg.com/uploads/visa/visa_PNG3.png"
+              alt="visa"
+            />
+            <img
+              src="https://png.pngitem.com/pimgs/s/654-6543054_logo-american-express-icon-png-transparent-png.png"
+              alt="american express"
+            />
           </div>
         </div>
-        <p className="w-75 ms-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
+        <p className="w-75 ms-4 text-secondary">
+          Safe money transfer using your bank account. Visa, Maestro, Discover,
+          American Express.
+        </p>
       </div>
       <div className="payment_area mt-5 mb-3">
         <div className="payment_credit_header">
           <FormControl component="fieldset">
-            <RadioGroup aria-label="gender" name="gender1" value={value} onChange={handleChange}>
-              <FormControlLabel value="paypal" control={<Radio />} label="Paypal" />
+            <RadioGroup
+              aria-label="payment-method"
+              name="payment-method"
+              value={value}
+              onChange={handleChange}
+            >
+              <FormControlLabel
+                value="paypal"
+                control={<Radio />}
+                label="Paypal"
+              />
             </RadioGroup>
           </FormControl>
           <div className="payment_credit_header_img">
-            <img src="https://download.logo.wine/logo/PayPal/PayPal-Logo.wine.png" 
-            alt="master cart" 
-            style={{height:"60px"}}
+            <img
+              src="https://download.logo.wine/logo/PayPal/PayPal-Logo.wine.png"
+              alt="paypal"
+              style={{ height: '60px' }}
             />
           </div>
         </div>
-          <p className="w-75 ms-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
+        <p className="w-75 ms-4 text-secondary">
+          Safe money transfer using your bank account. Visa, Maestro, Discover,
+          American Express.
+        </p>
       </div>
-      <button 
-      onClick={() => setProcess({...process, payment: true})}
-      className="btn-gradiant d-block ms-auto rounded"
+      <button
+        type="button"
+        disabled={loading}
+        onClick={onConfirmPayment}
+        className="btn-gradiant d-block ms-auto rounded"
       >
-        Continue to pay
+        {loading ? 'Processing...' : 'Continue to pay'}
       </button>
     </div>
   );

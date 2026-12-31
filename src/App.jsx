@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import './App.css';
 import Home from './components/Home/Home';
 import {
@@ -10,8 +12,15 @@ import Apartment from './components/Apartment/Apartment';
 import Login from './components/Login/Login';
 import OrderProcess from './components/OrderProcess/OrderProcess';
 import PrivateRoute from './components/Login/PrivateRoute';
+import { authStateChange } from './redux/Actions/authenticationActions';
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(authStateChange());
+  }, [dispatch]);
+
   return (
     <Router className="app">
       <Routes>

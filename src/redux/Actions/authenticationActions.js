@@ -78,7 +78,7 @@ export const signUpnWithEmailAndPassword = (name, email, password) => {
           type: SIGN_UP_WITH_EMAIL_AND_PASSWORD_FAILURE,
           payload: {
             user: [],
-            error: error,
+            error: error.message,
             authorise: false,
           },
         });
