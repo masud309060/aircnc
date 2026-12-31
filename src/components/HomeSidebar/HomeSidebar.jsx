@@ -84,6 +84,9 @@ const HomeSidebar = ({ hotelsSearchKey }) => {
     setSearch({
       ...search,
       [e.target.name]: e.target.value,
+      ...(e.target.name === 'location'
+        ? { latitude: null, longitude: null }
+        : {}),
     });
     if (e.target.name === 'location') {
       setShowSuggestions(true);
@@ -95,7 +98,12 @@ const HomeSidebar = ({ hotelsSearchKey }) => {
       .filter(Boolean)
       .slice(0, 2)
       .join(', ');
-    setSearch((prev) => ({ ...prev, location: label }));
+    setSearch((prev) => ({
+      ...prev,
+      location: label,
+      latitude: place.latitude,
+      longitude: place.longitude,
+    }));
     setShowSuggestions(false);
   };
 

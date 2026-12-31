@@ -1,25 +1,28 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import './Success.css';
 
 const Success = () => {
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigate('/');
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [navigate]);
-
   return (
     <div className="success">
-      <h3>Your hotel is booked successfully!</h3>
-      <h5>Thank you for staying with us</h5>
-      <img
-        src="https://regionuts.com/img/icons/hand.gif"
-        alt="Booking confirmed"
-      />
+      <div className="success_card">
+        <div className="success_icon_wrap">
+          <i className="fas fa-check"></i>
+        </div>
+        <h3>Booking Confirmed!</h3>
+        <p className="text-secondary mb-4">
+          Your hotel reservation has been saved successfully. Thank you for
+          staying with <span className="text-gradiant">Aircnc</span>.
+        </p>
+        <div className="success_actions">
+          <Link to="/" className="btn-gradiant">
+            <i className="fas fa-home me-2"></i>Back to Home
+          </Link>
+          <Link to="/hotel" className="btn-outline">
+            <i className="fas fa-search me-2"></i>Browse More Stays
+          </Link>
+        </div>
+      </div>
     </div>
   );
 };
