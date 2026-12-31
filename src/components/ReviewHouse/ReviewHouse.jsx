@@ -1,5 +1,5 @@
 import React from 'react';
-import Moment from 'react-moment';
+import moment from 'moment';
 import './ReviewHouse.css';
 
 const ReviewHouse = ({process, setProcess, searchItem}) => {
@@ -33,12 +33,12 @@ const ReviewHouse = ({process, setProcess, searchItem}) => {
       <div className="review_house_duration">
         <div className="review_house_duration_card">
           <div className="card_date">
-            <Moment format="MMM">{searchItem.arrival}</Moment>
-            <Moment format="DD">{searchItem.arrival}</Moment>
+            <span>{moment(searchItem.arrival).format("MMM")}</span>
+            <span>{moment(searchItem.arrival).format("DD")}</span>
           </div>
           <div>
             <span>
-              <Moment format="dddd">{searchItem.arrival}</Moment>
+              {moment(searchItem.arrival).format("dddd")}
                {" "}check-in
             </span>
             <span>After 12:00PM</span>
@@ -46,12 +46,12 @@ const ReviewHouse = ({process, setProcess, searchItem}) => {
         </div>
         <div className="review_house_duration_card">
           <div className="card_date">
-            <Moment format="MMM">{searchItem.departure}</Moment>
-            <Moment format="DD">{searchItem.departure}</Moment>
+            <span>{moment(searchItem.departure).format("MMM")}</span>
+            <span>{moment(searchItem.departure).format("DD")}</span>
           </div>
           <div>
             <span>
-              <Moment format="dddd">{searchItem.departure}</Moment>
+              {moment(searchItem.departure).format("dddd")}
               {" "} check-in
             </span>
             <span>After 12:00PM</span>
@@ -73,7 +73,7 @@ const ReviewHouse = ({process, setProcess, searchItem}) => {
       </div>
       <div className="review_house_read_more">
         <strong>Read More</strong>
-        <i class="fas fa-chevron-down"></i>
+        <i className="fas fa-chevron-down"></i>
       </div>
       <button 
       className="btn-gradiant rounded my-5"

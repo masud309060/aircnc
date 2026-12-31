@@ -2,7 +2,7 @@ import './App.css';
 import Home from './components/Home/Home';
 import {
   BrowserRouter as Router,
-  Switch,
+  Routes,
   Route,
 } from "react-router-dom";
 import Hotels from './components/Hotels/Hotels';
@@ -14,23 +14,20 @@ import PrivateRoute from './components/Login/PrivateRoute';
 function App() {
   return (
     <Router className="app">
-      <Switch>
-        <Route exact path="/">
-          <Home /> 
-        </Route>
-        <Route path="/hotel">
-          <Hotels /> 
-        </Route>
-        <Route path="/login">
-          <Login /> 
-        </Route>
-        <Route path="/apartment/:hotel_id">
-          <Apartment /> 
-        </Route>
-        <PrivateRoute path="/order-process">
-          <OrderProcess /> 
-        </PrivateRoute>
-      </Switch>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/hotel" element={<Hotels />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/apartment/:hotel_id" element={<Apartment />} />
+        <Route
+          path="/order-process"
+          element={
+            <PrivateRoute>
+              <OrderProcess />
+            </PrivateRoute>
+          }
+        />
+      </Routes>
     </Router>
   );
 }

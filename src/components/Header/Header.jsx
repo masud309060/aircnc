@@ -14,16 +14,16 @@ const Header = ({ loggedInUser, signOut }) => {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ml-auto font-weight-bold d-flex align-items-center">
-            <Nav.Link className="mr-3">Host your home</Nav.Link>
-            <Nav.Link className="mr-3">Host your experiance</Nav.Link>
-            <Nav.Link className="mr-3">Help</Nav.Link>
+          <Nav className="ms-auto fw-bold d-flex align-items-center">
+            <Nav.Link className="me-3">Host your home</Nav.Link>
+            <Nav.Link className="me-3">Host your experiance</Nav.Link>
+            <Nav.Link className="me-3">Help</Nav.Link>
             {loggedInUser.authorise ? (
-              <Nav.Link as={Link} to="/login" className="mr-3">
+              <Nav.Link as={Link} to="/login" className="me-3">
                 {loggedInUser?.user.displayName}
               </Nav.Link>
             ) : (
-              <Nav.Link as={Link} to="/login" className="mr-3">
+              <Nav.Link as={Link} to="/login" className="me-3">
                 Log in
               </Nav.Link>
             )}

@@ -24,7 +24,7 @@ const HotelCard = ({hotelData, handleSelectHotel, selectedHotel}) => {
                 <span>{item.feature}</span>
                 <div className="hotel_card_item_footer">
                   <span>
-                    <i style={{color:"#16a085", marginRight:"2px"}} class="fas fa-star"></i>
+                    <i style={{color:"#16a085", marginRight:"2px"}} className="fas fa-star"></i>
                     {item.avgRating} ({item.totalRating})
                   </span>
                   <span>

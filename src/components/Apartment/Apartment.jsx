@@ -54,7 +54,7 @@ const Apartment = ({ hotels, userData }) => {
           </div>
           <Container>
             <Row>
-              <Col md={6} className="pl-md-5">
+              <Col md={6} className="ps-md-5">
                 <div className="apartment_header">
                   <h4>{match.title}</h4>
                   <div className="d-flex flex-column align-items-center">
@@ -112,14 +112,14 @@ const Apartment = ({ hotels, userData }) => {
                   </p>
                   <strong>
                     <span>Read more about the space </span>
-                    <i class="fas fa-chevron-down"></i>
+                    <i className="fas fa-chevron-down"></i>
                   </strong>
                 </div>
                 <div className="apartment_reviews">
                   <h5>Reviews </h5>
                   <span>
                     <i
-                      class="fas fa-star"
+                      className="fas fa-star"
                       style={{ color: "#079992", marginRight: ".25rem" }}
                     ></i>
                     {match.avgRating} ({match.totalRating} reviews)

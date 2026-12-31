@@ -27,11 +27,13 @@ const fetchHotelsFailure = (error) => {
 }
 
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export const fetchHotels = () => {
   return async (dispatch) => {
-    dispatch(fetchHotelsRequest)
+    dispatch(fetchHotelsRequest())
     try {
-      const res = await fetch('https://aircnc-server-4.herokuapp.com/api/hotels')
+      const res = await fetch(`${API_URL}/api/hotels`)
       const data = await res.json()
         dispatch(fetchHotelsSuccess(data))
     } catch (e) {

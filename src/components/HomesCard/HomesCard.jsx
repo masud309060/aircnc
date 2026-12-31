@@ -1,6 +1,8 @@
 import React from 'react';
-import Carousel from 'react-multi-carousel';
+import CarouselModule from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
+
+const Carousel = CarouselModule.default || CarouselModule;
 import { Link } from 'react-router-dom';
 import './HomesCard.css';
 

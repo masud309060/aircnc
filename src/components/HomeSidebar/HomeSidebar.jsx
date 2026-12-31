@@ -1,12 +1,12 @@
-import { Collapse } from '@material-ui/core';
+import { Collapse } from '@mui/material';
 import React, { useState } from 'react';
 import { connect } from 'react-redux';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { hotelsSearchKey } from '../../redux/Actions/hotelsAction';
 import './HomeSidebar.css';
 
 const HomeSidebar = ({searchItem, hotelsSearchKey }) => {
-  const history = useHistory()
+  const navigate = useNavigate()
   const [expanded, setExpanded] = useState(true);
   const handleExpandClick = () => {
     setExpanded(!expanded);
@@ -37,7 +37,7 @@ const HomeSidebar = ({searchItem, hotelsSearchKey }) => {
         fulfill: true
       })
       hotelsSearchKey(search)
-      history.push('/hotel')
+      navigate('/hotel')
     } 
   }
   
@@ -119,7 +119,7 @@ const HomeSidebar = ({searchItem, hotelsSearchKey }) => {
             <button 
             type="button" 
             onClick={handleExpandClick} 
-            className="btn-outline d-block mt-1 ml-auto"
+            className="btn-outline d-block mt-1 ms-auto"
             > 
               APPLY 
             </button>

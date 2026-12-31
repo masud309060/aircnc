@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import './ReserveForm.css';
 
 const ReserveForm = ({match, searchItem, show }) => {
-  const history = useHistory()
+  const navigate = useNavigate()
   const [total, setTotal] = useState('')
   const [diffDays, setDiffDays] = useState(1)
   
@@ -28,7 +28,7 @@ const ReserveForm = ({match, searchItem, show }) => {
           <>
           <h5>${match?.pricePerNight}/Night </h5>
           <span>
-            <i class="fas fa-star" style={{color: "#079992", marginRight:".25rem"}}></i>  
+            <i className="fas fa-star" style={{color: "#079992", marginRight:".25rem"}}></i>  
             {match?.avgRating} ({match?.totalRating} reviews) 
           </span>
           </> : 
@@ -36,7 +36,7 @@ const ReserveForm = ({match, searchItem, show }) => {
             <div>
               <h5>{match.title}</h5>
               <span>
-                <i class="fas fa-star" style={{color: "#079992", marginRight:".25rem"}}></i>  
+                <i className="fas fa-star" style={{color: "#079992", marginRight:".25rem"}}></i>  
                 {match?.avgRating} ({match?.totalRating} reviews) 
               </span>
             </div>
@@ -48,7 +48,7 @@ const ReserveForm = ({match, searchItem, show }) => {
           <small>Dates</small>
           <div>
             <span>{searchItem?.arrival} </span>
-            <i class="fas fa-arrow-right"></i>
+            <i className="fas fa-arrow-right"></i>
             <span>{searchItem?.departure}</span>
           </div>
         </div>
@@ -56,7 +56,7 @@ const ReserveForm = ({match, searchItem, show }) => {
           <small>Guests</small>
           <div>
             <span>{searchItem?.guest} guests </span>
-            <i class="fas fa-chevron-down"></i>
+            <i className="fas fa-chevron-down"></i>
           </div>
         </div>
         <div className="reserveForm_total_price">
@@ -82,7 +82,7 @@ const ReserveForm = ({match, searchItem, show }) => {
             <>
             <button 
             className="btn-gradiant w-100 rounded"
-            onClick={() => history.push("/order-process")}
+            onClick={() => navigate("/order-process")}
             >
               Reserve
             </button>

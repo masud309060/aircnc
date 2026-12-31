@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './Payment.css';
-import { FormControl, FormControlLabel, Radio, RadioGroup } from '@material-ui/core';
+import { FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 
 const Payment = ({process, setProcess}) => {
   const [value, setValue] = useState('credit');
@@ -25,7 +25,7 @@ const Payment = ({process, setProcess}) => {
             <img src="https://png.pngitem.com/pimgs/s/654-6543054_logo-american-express-icon-png-transparent-png.png" alt="american express cart"/>
           </div>
         </div>
-        <p className="w-75 ml-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
+        <p className="w-75 ms-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
       </div>
       <div className="payment_area mt-5 mb-3">
         <div className="payment_credit_header">
@@ -41,11 +41,11 @@ const Payment = ({process, setProcess}) => {
             />
           </div>
         </div>
-          <p className="w-75 ml-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
+          <p className="w-75 ms-4 text-secondary">Safe money transfer using your band account. Visa, Maestro, Discover, American Express. </p>
       </div>
       <button 
       onClick={() => setProcess({...process, payment: true})}
-      className="btn-gradiant d-block ml-auto rounded"
+      className="btn-gradiant d-block ms-auto rounded"
       >
         Continue to pay
       </button>

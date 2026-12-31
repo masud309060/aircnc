@@ -16,7 +16,7 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <div className="nav_middle_item ml-auto">
+          <div className="nav_middle_item ms-auto">
             <strong>{searchItem.location}</strong>
             <strong>
               <span>{moment(searchItem.arrival).format("MMM DD")}</span>
@@ -24,16 +24,16 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
               <span>{moment(searchItem.departure).format("DD")}</span>
             </strong>
             <b>{searchItem.guest} Guests</b>
-            <i class="fas fa-search text-gradiant"></i>
+            <i className="fas fa-search text-gradiant"></i>
           </div>
-          <Nav className="ml-auto font-weight-bold d-flex align-items-center">
-            <Nav.Link className="mr-3">Help</Nav.Link>
+          <Nav className="ms-auto fw-bold d-flex align-items-center">
+            <Nav.Link className="me-3">Help</Nav.Link>
             {loggedInUser.authorise ? (
-              <Nav.Link as={Link} to="/login" className="mr-3">
+              <Nav.Link as={Link} to="/login" className="me-3">
                 {loggedInUser?.user.displayName}
               </Nav.Link>
             ) : (
-              <Nav.Link as={Link} to="/login" className="mr-3">
+              <Nav.Link as={Link} to="/login" className="me-3">
                 Log in
               </Nav.Link>
             )}

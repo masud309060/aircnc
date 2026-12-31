@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Login.css';
 import { Button, Col, Form, Row } from 'react-bootstrap';
-import { Link, useHistory, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { signInWithEmailAndPassword, signUpnWithEmailAndPassword, singInWithGoogle } from '../../redux/Actions/authenticationActions';
 
@@ -14,7 +14,7 @@ const Login = ({ loggedInUser,singInWithGoogle, signUpnWithEmailAndPassword, sig
     password: "",
   })
 
-  let history = useHistory();
+  let navigate = useNavigate();
   let location = useLocation();
   let { from } = location.state || { from: { pathname: "/" } };
 
@@ -30,17 +30,17 @@ const Login = ({ loggedInUser,singInWithGoogle, signUpnWithEmailAndPassword, sig
     console.log("click", input)
     if(newUser && input.name && input.email && input.password) {
       signUpnWithEmailAndPassword(input.name, input.email, input.password)
-      history.replace(from);
+      navigate(from, { replace: true });
     } 
     else if(!newUser && input.email && input.password) {
       signInWithEmailAndPassword(input.email, input.password)
-      history.replace(from);
+      navigate(from, { replace: true });
     }
   }
   const googleSignIn = () => {
     singInWithGoogle();
     setTimeout(()=> {
-      history.replace(from);
+      navigate(from, { replace: true });
     }, 10000)
   }
 
@@ -52,7 +52,7 @@ const Login = ({ loggedInUser,singInWithGoogle, signUpnWithEmailAndPassword, sig
       <Row>
         <Col md={4} className="mx-auto">
         <Form className="login_area" onSubmit={handleSubmit} >
-          <h3 className="mb-3 font-weight-bold">
+          <h3 className="mb-3 fw-bold">
             { newUser ? "Sign up" : " Sign in"}
           </h3>
           {
@@ -85,10 +85,10 @@ const Login = ({ loggedInUser,singInWithGoogle, signUpnWithEmailAndPassword, sig
             placeholder="Password" />
           </Form.Group>
           <Button 
-          variant="success" type="submit" size="lg" block >
+          variant="success" type="submit" size="lg" className="w-100" >
             Submit
           </Button> 
-          <div className="text-right">
+          <div className="text-end">
             <small> 
               { newUser ? "Already have an account? " : "Create an account. "}  
             </small> 
@@ -105,7 +105,7 @@ const Login = ({ loggedInUser,singInWithGoogle, signUpnWithEmailAndPassword, sig
           className="sign_in_with_google mt-3"
           onClick={googleSignIn}
           >
-            <i class="fab fa-google"></i>
+            <i className="fab fa-google"></i>
             <span>Sign in With Google</span>
           </div>
         </Col>

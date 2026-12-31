@@ -1,7 +1,9 @@
 import React from "react";
 import ExperienceItem from "./ExperienceItem";
-import Carousel from "react-multi-carousel";
+import CarouselModule from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
+
+const Carousel = CarouselModule.default || CarouselModule;
 
 const Experiences = ({ experiences }) => {
   const responsive = {
