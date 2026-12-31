@@ -51,7 +51,7 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
                 <Nav.Link as={Link} to="/login" className="me-2">
                   Log in
                 </Nav.Link>
-                <Link to="/login" className="btn-gradiant text-white">
+                <Link to="/login?mode=signup" className="btn-gradiant text-white">
                   Sign up
                 </Link>
               </>
