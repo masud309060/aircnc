@@ -1,25 +1,56 @@
 .homes_card_main {
-  display: flex;
+  margin-bottom: 2rem;
 }
+
 .homes_card {
-  width: 14rem;
   display: flex;
   flex-direction: column;
-  margin-right: 1rem;
-  font-size: 85%;
+  padding: 0 0.5rem;
+  font-size: 90%;
+  transition: transform 0.25s ease;
 }
+
+.homes_card:hover {
+  transform: translateY(-3px);
+}
+
+.homes_card > a {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
 .homes_card > a > img {
-  width: 14rem;
-  height: 9rem;
-  border-radius: .25rem;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  transition: transform 0.35s ease;
 }
-.homes_card > h6 {
-  font-size: 1.1rem;
+
+.homes_card:hover > a > img {
+  transform: scale(1.04);
+}
+
+.homes_card > a > strong {
+  display: block;
   margin-top: 0.5rem;
-  margin-bottom: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-teal, #079992);
 }
+
+.homes_card > h6 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  margin-bottom: 0.15rem;
+  color: #111827;
+}
+
 .homes_card > span {
-  color: gray;
-  font-size: .75rem;
+  color: #6b7280;
+  font-size: 0.8rem;
   margin: 0;
 }

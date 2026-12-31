@@ -1,0 +1,26 @@
+.order_process_page {
+  padding-bottom: 3rem;
+}
+
+.order_step_card {
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 1.25rem;
+  box-shadow: var(--surface-shadow, 0 6px 24px rgba(15, 23, 42, 0.07));
+  padding: 2rem;
+}
+
+.order_reserve_sticky {
+  position: sticky;
+  top: 88px;
+}
+
+@media (max-width: 768px) {
+  .order_step_card {
+    padding: 1.25rem;
+  }
+  .order_reserve_sticky {
+    position: static;
+  }
+}
+

@@ -24,11 +24,13 @@ const fetchExperiencesFailure = (error) => {
   }
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export const fetchExperiences = () => {
   return async (dispatch) => {
-    dispatch(fetchExperiencesRequest)
+    dispatch(fetchExperiencesRequest())
     try {
-      const res = await fetch('https://aircnc-server-4.herokuapp.com/api/experiences')
+      const res = await fetch(`${API_URL}/api/experiences`)
       const data = await res.json()
       dispatch(fetchExperiencesSuccess(data))
     } catch (error) {

@@ -1,33 +1,56 @@
 .experiences {
-  display: flex;
-  align-items: baseline;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
+
 .experience_item {
-  width: 11rem;
   display: flex;
   flex-direction: column;
-  margin-right: 1rem;
-  font-size: 85%;
+  padding: 0 0.5rem;
+  font-size: 90%;
+  transition: transform 0.25s ease;
 }
-.experience_item > a > img {
-  width: 11rem;
-  height: 7rem;
-  border-radius: .25rem;
+
+.experience_item:hover {
+  transform: translateY(-3px);
 }
-.experience_item > h6 {
-  font-size: 1.1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0;
-}
-.experience_item > span {
-  color: gray;
-  font-size: .75rem;
-  margin: 0;
-}
-.loading_gif {
+
+.experience_item > a {
   display: block;
-  margin: 0 auto;
-  height: 8rem;
-  text-align: center;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.experience_item > a > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  transition: transform 0.35s ease;
+}
+
+.experience_item:hover > a > img {
+  transform: scale(1.04);
+}
+
+.experience_item > a > strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-teal, #079992);
+}
+
+.experience_item > h6 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  margin-bottom: 0.15rem;
+  color: #111827;
+}
+
+.experience_item > span {
+  color: #6b7280;
+  font-size: 0.8rem;
+  margin: 0;
 }

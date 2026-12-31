@@ -1,22 +1,40 @@
-.who_coming_page {
-  padding: 1rem;
-}
 .who_coming_page_info {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
 }
-.who_coming_page_info > div {
+
+.who_coming_user {
   display: flex;
   flex-direction: column;
-  min-width: 4rem;
-  margin: 1rem 0;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
 }
-.who_coming_page_info > div > p {
-  margin: 0; 
-}
+
 .user_photo {
-  height: 3.5rem;
-  width: 3.5rem;
+  height: 3.75rem;
+  width: 3.75rem;
+  object-fit: cover;
   border-radius: 50%;
-  margin: auto;
+  border: 2px solid var(--brand-start, #2bde8c);
+  margin-bottom: 0.35rem;
+}
+
+.who_coming_textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 0.85rem;
+  font-size: 0.95rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.who_coming_textarea:focus {
+  border-color: var(--brand-start, #2bde8c);
+  box-shadow: 0 0 0 3px rgba(43, 222, 140, 0.18);
 }

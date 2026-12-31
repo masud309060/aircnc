@@ -1,18 +1,33 @@
 .tab_bar {
   display: flex;
   flex-wrap: wrap;
-  padding: 1rem 0;
-  color: gray;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  color: #9ca3af;
 }
+
 .tab_bar > div {
   display: flex;
   align-items: center;
-  margin-right: 1rem;
-  color: #aaa;
+  gap: 0.6rem;
+  color: #9ca3af;
+  transition: color 0.2s ease;
 }
+
 .tab_bar > div.active {
-  color: #222;
+  color: #111827;
 }
-.tab_bar > div > h5{
-  margin-right: 0.5rem;
+
+.tab_bar > div.clickable {
+  cursor: pointer;
+}
+
+.tab_bar > div.clickable:hover {
+  color: var(--brand-teal, #079992);
+}
+
+.tab_bar > div > h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
 }

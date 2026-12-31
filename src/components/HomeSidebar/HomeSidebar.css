@@ -4,69 +4,190 @@
 }
 
 .input_area {
-  background-color: #fff;
-  box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.15);
-  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 0.85rem;
+  box-shadow: var(--surface-shadow, 0 6px 24px rgba(15, 23, 42, 0.07));
+  padding: 0.9rem 1rem;
   margin-bottom: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.input_area:focus-within {
+  border-color: var(--brand-start, #2bde8c);
+  box-shadow: 0 8px 24px rgba(43, 222, 140, 0.14);
+}
+
+.input_area > strong,
 .input_area > label {
   display: block;
-  font-size: 1.1rem;
-  color: #888;
-  font-weight: 600;
-} 
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
 
 .input_area > input {
   display: block;
   border: 0;
   outline: 0;
   width: 100%;
-  padding: .125rem;
+  padding: 0.2rem 0;
+  font-size: 0.95rem;
+  color: #111827;
 }
+
 .input_arrival_departure {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  gap: 0.75rem;
 }
+
 .input_arrival_departure > div {
-  background-color: #fff;
-  box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.15);
-  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 0.85rem;
+  box-shadow: var(--surface-shadow, 0 6px 24px rgba(15, 23, 42, 0.07));
+  padding: 0.9rem 1rem;
   margin-bottom: 1rem;
-  width: 48%;
+  flex: 1 1 46%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.input_arrival_departure > div:focus-within {
+  border-color: var(--brand-start, #2bde8c);
+}
+
 .input_arrival_departure > div > label {
   display: block;
-  font-size: 1.1rem;
-  color: #888;
-  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
 }
+
 .input_arrival_departure > div > input {
   display: block;
   border: 0;
   outline: 0;
   width: 100%;
+  font-size: 0.9rem;
+  color: #111827;
 }
 
-.guests_select > div{
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-}
 .toggle_guests {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 1rem;
-  margin-bottom: .5rem;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
 }
+
+.toggle_guests > span {
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.toggle_guests > span:hover {
+  background-color: #f3f4f6;
+}
+
+.guests_select > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
 .guests_select > div span {
-  margin: 0 0.75rem;
+  margin: 0 0.65rem;
+  min-width: 1.25rem;
+  display: inline-block;
+  text-align: center;
 }
+
 .guests_select > div button {
-  border: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
   outline: 0;
-  background: none;
-  font-weight: bold;
-  font-size: 1.125rem;
+  background: #ffffff;
+  color: #1f2937;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
+
+.guests_select > div button:hover:not(:disabled) {
+  border-color: var(--brand-start, #2bde8c);
+  color: var(--brand-teal, #079992);
+  background-color: #ecfdf5;
+}
+
+.guests_select > div button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.location_suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.location_suggestions > li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.location_suggestions > li:hover {
+  background-color: #ecfdf5;
+}
+
+.location_suggestions > li > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.location_suggestions > li strong {
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+.location_suggestions > li small {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.location_suggestion_loading {
+  color: #6b7280;
+  font-size: 0.85rem;
+  cursor: default !important;
+}
+
