@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './Login.css';
 import { Alert, Col, Container, Form, Row } from 'react-bootstrap';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { connect } from 'react-redux';
 import {
   clearAuthError,
@@ -38,7 +38,8 @@ const Login = ({
   signInWithEmailAndPassword,
   clearAuthError,
 }) => {
-  const [newUser, setNewUser] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const newUser = searchParams.get('mode') === 'signup';
   const [showPassword, setShowPassword] = useState(false);
   const [input, setInput] = useState({
     name: '',
@@ -57,7 +58,10 @@ const Login = ({
   }, [loggedInUser.authorise, navigate, from]);
 
   const switchMode = (isSignUp) => {
-    setNewUser(isSignUp);
+    setSearchParams(
+      { mode: isSignUp ? 'signup' : 'signin' },
+      { replace: true }
+    );
     clearAuthError();
   };
 
@@ -85,7 +89,7 @@ const Login = ({
   const isLoading = loggedInUser.loading;
 
   return (
-    <Container className="py-5">
+    <Container className="login_page py-5">
       <div className="text-center mb-4">
         <Link to="/">
           <h1 className="text-gradiant mb-1">Aircnc</h1>

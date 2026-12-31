@@ -1,3 +1,10 @@
+.login_page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .login_area {
   padding: 2rem 1.75rem;
   background: #ffffff;

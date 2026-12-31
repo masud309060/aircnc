@@ -40,7 +40,7 @@ const Footer = () => {
                 <Link to="/login">Sign in</Link>
               </li>
               <li>
-                <Link to="/login">Create account</Link>
+                <Link to="/login?mode=signup">Create account</Link>
               </li>
               <li>
                 <Link to="/bookings">Reservations</Link>
