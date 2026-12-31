@@ -5,7 +5,7 @@ import './HomesCard.css';
 
 const Carousel = CarouselModule.default || CarouselModule;
 
-const HomesCard = ({ homes }) => {
+const HomesCard = ({ homes, onRetry }) => {
   const responsive = {
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
@@ -25,7 +25,22 @@ const HomesCard = ({ homes }) => {
   };
 
   if (homes?.loading) {
+    if (homes?.error) {
     return (
+      <div className="p-3 mb-4 border rounded-3 bg-light d-flex align-items-center justify-content-between">
+        <span className="text-secondary small">
+          Could not load homes ({homes.error}).
+        </span>
+        {onRetry && (
+          <button type="button" className="btn-outline" onClick={onRetry}>
+            Retry
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
       <div className="homes_card_main row g-3">
         {[1, 2, 3].map((n) => (
           <div className="col-12 col-md-4" key={n}>
@@ -37,6 +52,21 @@ const HomesCard = ({ homes }) => {
             </div>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  if (homes?.error) {
+    return (
+      <div className="p-3 mb-4 border rounded-3 bg-light d-flex align-items-center justify-content-between">
+        <span className="text-secondary small">
+          Could not load homes ({homes.error}).
+        </span>
+        {onRetry && (
+          <button type="button" className="btn-outline" onClick={onRetry}>
+            Retry
+          </button>
+        )}
       </div>
     );
   }

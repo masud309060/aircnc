@@ -18,6 +18,9 @@ const Success = () => {
           <Link to="/" className="btn-gradiant">
             <i className="fas fa-home me-2"></i>Back to Home
           </Link>
+          <Link to="/bookings" className="btn-outline">
+            <i className="fas fa-suitcase me-2"></i>View My Bookings
+          </Link>
           <Link to="/hotel" className="btn-outline">
             <i className="fas fa-search me-2"></i>Browse More Stays
           </Link>

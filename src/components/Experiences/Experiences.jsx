@@ -4,7 +4,7 @@ import "react-multi-carousel/lib/styles.css";
 
 const Carousel = CarouselModule.default || CarouselModule;
 
-const Experiences = ({ experiences }) => {
+const Experiences = ({ experiences, onRetry }) => {
   const responsive = {
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
@@ -24,7 +24,22 @@ const Experiences = ({ experiences }) => {
   };
 
   if (experiences?.loading) {
+    if (experiences?.error) {
     return (
+      <div className="p-3 mb-4 border rounded-3 bg-light d-flex align-items-center justify-content-between">
+        <span className="text-secondary small">
+          Could not load experiences ({experiences.error}).
+        </span>
+        {onRetry && (
+          <button type="button" className="btn-outline" onClick={onRetry}>
+            Retry
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
       <div className="experiences row g-3">
         {[1, 2, 3, 4].map((n) => (
           <div className="col-6 col-md-3" key={n}>
@@ -36,6 +51,21 @@ const Experiences = ({ experiences }) => {
             </div>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  if (experiences?.error) {
+    return (
+      <div className="p-3 mb-4 border rounded-3 bg-light d-flex align-items-center justify-content-between">
+        <span className="text-secondary small">
+          Could not load experiences ({experiences.error}).
+        </span>
+        {onRetry && (
+          <button type="button" className="btn-outline" onClick={onRetry}>
+            Retry
+          </button>
+        )}
       </div>
     );
   }

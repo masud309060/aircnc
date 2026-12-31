@@ -5,27 +5,24 @@ import HomesCard from "../HomesCard/HomesCard";
 import { connect } from "react-redux";
 import { fetchExperiences } from "../../redux/Actions/experiecesAction";
 import { fetchHomes } from "../../redux/Actions/homesAction";
-import { authStateChange } from "../../redux/Actions/authenticationActions";
 
 const HomeMain = ({
   experiences,
   homes,
   fetchExperiences,
   fetchHomes,
-  authStateChange,
 }) => {
   useEffect(() => {
     fetchExperiences();
     fetchHomes();
-    authStateChange();
-  }, []);
+  }, [fetchExperiences, fetchHomes]);
 
   return (
     <div className="home_main">
       <h4>Experiences</h4>
-      <Experiences experiences={experiences} />
+      <Experiences experiences={experiences} onRetry={fetchExperiences} />
       <h4>Homes</h4>
-      <HomesCard homes={homes} />
+      <HomesCard homes={homes} onRetry={fetchHomes} />
     </div>
   );
 };
@@ -38,9 +35,8 @@ const mapStateToProps = (state) => {
 };
 const mapDispatchToProps = (dispatch) => {
   return {
-    fetchExperiences: () => dispatch(fetchExperiences(dispatch)),
-    fetchHomes: () => dispatch(fetchHomes(dispatch)),
-    authStateChange: () => dispatch(authStateChange()),
+    fetchExperiences: () => dispatch(fetchExperiences()),
+    fetchHomes: () => dispatch(fetchHomes()),
   };
 };
 

@@ -7,6 +7,9 @@ import { signOut } from '../../redux/Actions/authenticationActions';
 import moment from 'moment';
 
 const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
+  const userLabel =
+    loggedInUser?.user?.displayName || loggedInUser?.user?.email;
+
   return (
     <div className="header">
       <Navbar expand="lg">
@@ -24,20 +27,16 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
             <b>{searchItem?.guest || 1} Guests</b>
             <i className="fas fa-search text-gradiant"></i>
           </Link>
-          <Nav className="ms-auto fw-bold d-flex align-items-center">
-            <Nav.Link className="me-3">Help</Nav.Link>
+          <Nav className="ms-auto fw-bold d-flex align-items-center gap-lg-2">
+            <Nav.Link as={Link} to="/bookings" className="me-2">
+              My Bookings
+            </Nav.Link>
             {loggedInUser.authorise ? (
-              <Nav.Link as={Link} to="/login" className="me-3">
-                {loggedInUser?.user?.displayName || loggedInUser?.user?.email}
-              </Nav.Link>
-            ) : (
-              <Nav.Link as={Link} to="/login" className="me-3">
-                Log in
-              </Nav.Link>
-            )}
-
-            {loggedInUser.authorise ? (
-              <Nav.Link as="div">
+              <>
+                <Nav.Link as={Link} to="/bookings" className="me-2">
+                  <i className="fas fa-user-circle me-1"></i>
+                  {userLabel}
+                </Nav.Link>
                 <button
                   type="button"
                   onClick={signOut}
@@ -45,13 +44,16 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
                 >
                   Sign Out
                 </button>
-              </Nav.Link>
+              </>
             ) : (
-              <Nav.Link as={Link} to="/login">
-                <button type="button" className="btn-gradiant">
+              <>
+                <Nav.Link as={Link} to="/login" className="me-2">
+                  Log in
+                </Nav.Link>
+                <Link to="/login" className="btn-gradiant text-white">
                   Sign up
-                </button>
-              </Nav.Link>
+                </Link>
+              </>
             )}
           </Nav>
         </Navbar.Collapse>

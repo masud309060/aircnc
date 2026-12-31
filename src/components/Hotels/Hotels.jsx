@@ -118,6 +118,19 @@ const Hotels = ({ hotels, fetchHotels }) => {
                 />
               ))}
             </div>
+          ) : hotels.error ? (
+            <div className="p-4 my-3 border rounded-3 text-center bg-light">
+              <p className="mb-2 text-danger fw-semibold">
+                Failed to load stays: {hotels.error}
+              </p>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={fetchHotels}
+              >
+                Retry
+              </button>
+            </div>
           ) : displayHotels.length > 0 ? (
             <HotelCard
               hotelData={displayHotels}
