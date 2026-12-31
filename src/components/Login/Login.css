@@ -1,32 +1,48 @@
 .login_area {
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.75rem;
   margin: 1rem 0;
-  box-shadow: -3px 8px 12px rgba(0, 0, 0, 0.2);
-
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 1rem;
+  box-shadow: var(--surface-shadow, 0 6px 24px rgba(15, 23, 42, 0.07));
 }
+
 .login_option_change {
   cursor: pointer;
-  color: #079992;
-  text-shadow: 1px 1px 1px #ddd;
+  color: var(--brand-teal, #079992);
 }
+
+.login_option_change:hover {
+  text-decoration: underline;
+}
+
 .sign_in_with_google {
   display: flex;
   align-items: center;
-  padding: .5rem 1rem;
-  box-shadow: -3px 8px 12px rgba(0, 0, 0, 0.2);  
+  padding: 0.7rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 5rem;
+  box-shadow: var(--surface-shadow, 0 6px 24px rgba(15, 23, 42, 0.07));
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
+.sign_in_with_google:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-start, #2bde8c);
+  box-shadow: var(--surface-shadow-hover, 0 12px 32px rgba(15, 23, 42, 0.12));
+}
+
 .sign_in_with_google > span {
   flex: 1;
   display: block;
   text-align: center;
-  font-weight: bold;
-  cursor: pointer;
+  font-weight: 600;
+  color: #1f2937;
 }
-.sign_in_with_google > i {
-  font-size: 3rem;
-}
-/* 
-#2bde8c
-#77ef4f
 
-#079992 */
+.sign_in_with_google > i {
+  font-size: 1.5rem;
+  color: var(--brand-teal, #079992);
+}

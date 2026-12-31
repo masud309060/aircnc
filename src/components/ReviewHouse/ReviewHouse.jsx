@@ -85,7 +85,7 @@ const ReviewHouse = ({ process, setProcess, searchItem }) => {
       </div>
       <button
         type="button"
-        className="btn-gradiant rounded my-5"
+        className="btn-gradiant my-4"
         onClick={() => setProcess({ ...process, reviewHouse: true })}
       >
         Agree and continue

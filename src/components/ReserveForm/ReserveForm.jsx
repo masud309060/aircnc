@@ -96,7 +96,7 @@ const ReserveForm = ({ match, searchItem, show }) => {
         <>
           <button
             type="button"
-            className="btn-gradiant w-100 rounded"
+            className="btn-gradiant w-100"
             onClick={() => navigate('/order-process')}
           >
             Reserve

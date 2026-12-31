@@ -37,7 +37,7 @@ const WhoComing = ({ process, setProcess, message, setMessage, user }) => {
           rows="8"
           placeholder="Hello Rowdra! Can't wait to spend a few nights in your home."
         />
-        <button type="submit" className="btn-gradiant rounded mt-3">
+        <button type="submit" className="btn-gradiant mt-3">
           Continue
         </button>
       </form>

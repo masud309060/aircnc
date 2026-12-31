@@ -277,8 +277,7 @@ const HomeSidebar = ({ hotelsSearchKey }) => {
         </div>
         <button
           type="submit"
-          className="btn-gradiant"
-          style={{ padding: '0.75rem', borderRadius: '0.5rem' }}
+          className="btn-gradiant w-100 py-2"
         >
           <i className="fa fa-search"></i> Search
         </button>

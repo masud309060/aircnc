@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './Login.css';
-import { Alert, Button, Col, Form, Row } from 'react-bootstrap';
+import { Alert, Col, Container, Form, Row } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { connect } from 'react-redux';
 import {
@@ -58,12 +58,12 @@ const Login = ({
       : loggedInUser.error?.message;
 
   return (
-    <div>
+    <Container className="py-4">
       <Link to="/">
-        <h1 className="text-gradiant text-center mt-3">Aircnc</h1>
+        <h1 className="text-gradiant text-center mt-2 mb-3">Aircnc</h1>
       </Link>
       <Row>
-        <Col md={4} className="mx-auto">
+        <Col md={5} lg={4} className="mx-auto">
           <Form className="login_area" onSubmit={handleSubmit}>
             <h3 className="mb-3 fw-bold">
               {newUser ? 'Sign up' : 'Sign in'}
@@ -110,9 +110,9 @@ const Login = ({
                 required
               />
             </Form.Group>
-            <Button variant="success" type="submit" size="lg" className="w-100">
+            <button type="submit" className="btn-gradiant w-100 mt-2">
               Submit
-            </Button>
+            </button>
             <div className="text-end mt-2">
               <small>
                 {newUser ? 'Already have an account? ' : 'Create an account. '}
@@ -128,14 +128,14 @@ const Login = ({
         </Col>
       </Row>
       <Row>
-        <Col md={4} className="mx-auto">
+        <Col md={5} lg={4} className="mx-auto">
           <div className="sign_in_with_google mt-3" onClick={googleSignIn}>
             <i className="fab fa-google"></i>
             <span>Sign in With Google</span>
           </div>
         </Col>
       </Row>
-    </div>
+    </Container>
   );
 };
 

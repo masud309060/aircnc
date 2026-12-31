@@ -98,7 +98,7 @@ const Payment = ({ onConfirmPayment, loading, error }) => {
         type="button"
         disabled={loading}
         onClick={onConfirmPayment}
-        className="btn-gradiant d-block ms-auto rounded"
+        className="btn-gradiant d-block ms-auto"
       >
         {loading ? 'Processing...' : 'Continue to pay'}
       </button>
