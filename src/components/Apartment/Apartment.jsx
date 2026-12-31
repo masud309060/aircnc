@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./Apartment.css";
 import SecondaryHeader from "../Header/SecondaryHeader";
 import { Col, Container, Row } from "react-bootstrap";
@@ -9,6 +9,7 @@ import { fetchHotels, handleSelectHotel } from "../../redux/Actions/hotelsAction
 
 const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
   const { hotel_id } = useParams();
+  const [showMore, setShowMore] = useState(false);
 
   useEffect(() => {
     if (!hotels.hotels || hotels.hotels.length === 0) {
@@ -122,10 +123,28 @@ const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
                     dolorum nemo inventore id. Odio adipisci quo suscipit
                     cupiditate ratione recusandae. Corrupti ducimus.
                   </p>
-                  <strong>
-                    <span>Read more about the space </span>
-                    <i className="fas fa-chevron-down"></i>
-                  </strong>
+                  {showMore && (
+                    <p>
+                      Assumenda temporibus facilis. Blanditiis provident minima
+                      aliquam culpa consectetur. Repellat soluta consectetur enim
+                      accusamus sed dolor in corporis id earum voluptas modi magni
+                      fugit non, debitis officia alias perferendis vel.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="apartment_read_more_btn"
+                    onClick={() => setShowMore(!showMore)}
+                  >
+                    <span>
+                      {showMore ? "Show less" : "Read more about the space"}
+                    </span>
+                    <i
+                      className={`fas ${
+                        showMore ? "fa-chevron-up" : "fa-chevron-down"
+                      }`}
+                    ></i>
+                  </button>
                 </div>
                 <div className="apartment_reviews">
                   <h5>Reviews </h5>

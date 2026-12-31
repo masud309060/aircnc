@@ -1,36 +1,34 @@
-import React from "react";
-import "./SecondaryHeader.css";
-import { Nav, Navbar } from "react-bootstrap";
-import { Link } from "react-router-dom";
-import { connect } from "react-redux";
-import { signOut } from "../../redux/Actions/authenticationActions";
-import moment from "moment";
-
+import React from 'react';
+import './SecondaryHeader.css';
+import { Nav, Navbar } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import { connect } from 'react-redux';
+import { signOut } from '../../redux/Actions/authenticationActions';
+import moment from 'moment';
 
 const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
   return (
     <div className="header">
       <Navbar expand="lg">
-        <Navbar.Brand href="/">
-          <h1 className="text-gradiant">Aircnc</h1>
+        <Navbar.Brand as={Link} to="/">
+          <h1 className="text-gradiant mb-0">Aircnc</h1>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <div className="nav_middle_item ms-auto">
-            <strong>{searchItem.location}</strong>
+          <Link to="/" className="nav_middle_item ms-auto" title="Edit search">
+            <strong>{searchItem?.location || 'Dhaka'}</strong>
             <strong>
-              <span>{moment(searchItem.arrival).format("MMM DD")}</span>
-              -
-              <span>{moment(searchItem.departure).format("DD")}</span>
+              <span>{moment(searchItem?.arrival).format('MMM DD')}</span>-
+              <span>{moment(searchItem?.departure).format('DD')}</span>
             </strong>
-            <b>{searchItem.guest} Guests</b>
+            <b>{searchItem?.guest || 1} Guests</b>
             <i className="fas fa-search text-gradiant"></i>
-          </div>
+          </Link>
           <Nav className="ms-auto fw-bold d-flex align-items-center">
             <Nav.Link className="me-3">Help</Nav.Link>
             {loggedInUser.authorise ? (
               <Nav.Link as={Link} to="/login" className="me-3">
-                {loggedInUser?.user.displayName}
+                {loggedInUser?.user?.displayName || loggedInUser?.user?.email}
               </Nav.Link>
             ) : (
               <Nav.Link as={Link} to="/login" className="me-3">
@@ -39,14 +37,20 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
             )}
 
             {loggedInUser.authorise ? (
-              <Nav.Link>
-                <button onClick={signOut} className="btn-gradiant">
+              <Nav.Link as="div">
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="btn-gradiant"
+                >
                   Sign Out
                 </button>
               </Nav.Link>
             ) : (
               <Nav.Link as={Link} to="/login">
-                <button className="btn-gradiant">Sign up</button>
+                <button type="button" className="btn-gradiant">
+                  Sign up
+                </button>
               </Nav.Link>
             )}
           </Nav>
@@ -55,6 +59,7 @@ const SecondaryHeader = ({ loggedInUser, signOut, searchItem }) => {
     </div>
   );
 };
+
 const mapStateToProps = (state) => {
   return {
     loggedInUser: state.authentication,

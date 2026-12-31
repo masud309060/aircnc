@@ -1,63 +1,103 @@
 .apartment_header_img {
   display: flex;
   flex-direction: row;
-  width: 100vw;
-  min-height: 50vh;
+  width: 100%;
+  height: 48vh;
+  max-height: 420px;
+  gap: 0.5rem;
   overflow: hidden;
 }
+
 .apartment_header_img > img {
   flex: 1;
   width: 50%;
-  max-height: 90vh;
+  height: 100%;
+  object-fit: cover;
 }
+
+@media (max-width: 768px) {
+  .apartment_header_img {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+  }
+  .apartment_header_img > img {
+    width: 100%;
+    height: 220px;
+  }
+}
+
 .apartment_header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
 }
+
 .apartment_header > div > img {
   height: 4rem;
   width: 4rem;
+  object-fit: cover;
   border-radius: 50%;
+  border: 2px solid var(--brand-start, #2bde8c);
   margin: 0;
 }
+
 .apartment_search_info {
-  border-bottom: 1px solid #ddd;
-  padding-bottom: .5rem;
-  margin-bottom: 1rem;
-  color: #666;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: #4b5563;
 }
+
 .apartment_feature_list {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
 }
+
 .apartment_feature_list > div {
   display: flex;
-  justify-content: baseline;
-  margin-bottom: .5rem;
-  color: #666;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  color: #4b5563;
 }
+
 .apartment_feature_list > div > img {
-  height: 1rem;
-  width: 1rem;
-  margin-right: 0.5rem;
-  margin-top: 0.25rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
 }
 
 .apartment_feature_more {
-  color: #666;
-  margin-top: 1rem;
-  text-align: justify;
+  color: #4b5563;
+  margin-top: 1.25rem;
+  line-height: 1.65;
 }
-.apartment_feature_more > strong {
-  color: #2bde8c;
+
+.apartment_read_more_btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--brand-teal, #079992);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
+
+.apartment_read_more_btn:hover {
+  color: var(--brand-start, #2bde8c);
+}
+
 .apartment_reviews {
   margin: 2rem 0;
 }
+
 .apartment_reviews > h5 {
-  color: #222;
-  font-weight: bold;
+  color: #111827;
+  font-weight: 700;
 }

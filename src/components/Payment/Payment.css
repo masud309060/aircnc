@@ -1,17 +1,32 @@
 .payment_area {
-  border: 1px solid #aaa;
-  border-radius: 0.5rem;
-  padding: 1rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 0.85rem;
+  padding: 1.15rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
+
+.payment_area:hover {
+  border-color: var(--brand-start, #2bde8c);
+}
+
+.payment_area.selected {
+  border-color: var(--brand-start, #2bde8c);
+  background-color: rgba(43, 222, 140, 0.05);
+  box-shadow: 0 6px 20px rgba(43, 222, 140, 0.12);
+}
+
 .payment_credit_header {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .payment_credit_header_img {
   margin-right: 10px;
 }
+
 .payment_credit_header_img > img {
   height: 1.5rem;
   margin-left: 0.5rem;

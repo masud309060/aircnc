@@ -23,7 +23,10 @@ const Payment = ({ onConfirmPayment, loading, error }) => {
           {error}
         </Alert>
       )}
-      <div className="payment_area">
+      <div
+        className={`payment_area ${value === 'credit' ? 'selected' : ''}`}
+        onClick={() => setValue('credit')}
+      >
         <div className="payment_credit_header">
           <FormControl component="fieldset">
             <RadioGroup
@@ -59,7 +62,10 @@ const Payment = ({ onConfirmPayment, loading, error }) => {
           American Express.
         </p>
       </div>
-      <div className="payment_area mt-5 mb-3">
+      <div
+        className={`payment_area mt-4 mb-4 ${value === 'paypal' ? 'selected' : ''}`}
+        onClick={() => setValue('paypal')}
+      >
         <div className="payment_credit_header">
           <FormControl component="fieldset">
             <RadioGroup

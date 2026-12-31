@@ -1,11 +1,18 @@
 .header {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .navbar-light .navbar-nav .nav-link {
-  color: rgba(0, 0, 0, 0.7) !important;
+  color: rgba(31, 41, 55, 0.8) !important;
+  transition: color 0.2s ease;
 }
+
 .navbar-light .navbar-nav .nav-link:hover,
 .navbar-light .navbar-nav .nav-link:focus {
-  color: rgba(0, 0, 0, 0.85) !important;
+  color: var(--brand-teal, #079992) !important;
 }
