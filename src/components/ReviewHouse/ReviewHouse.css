@@ -1,65 +1,102 @@
-
 .review_house > h3 {
-  margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.35rem;
 }
+
 .review_house > h5 {
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.review_house_duration {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
   margin-bottom: 1rem;
 }
-.review_house {
-  margin: 0.125rem;
-}
-.review_house_duration {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  width: 100%;
-}
+
 .review_house_duration_card {
   display: flex;
-  margin: 1rem 0;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #eef0f3;
+  border-radius: 0.85rem;
+  background: #fafafa;
 }
+
 .review_house_duration_card > .card_date {
-  height: 4rem;
-  width: 4.2rem;
-  background-color: #ddd;
-  border-radius: .5rem;
+  height: 3.75rem;
+  width: 3.75rem;
+  background: rgba(43, 222, 140, 0.14);
+  border: 1px solid rgba(43, 222, 140, 0.35);
+  border-radius: 0.65rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin-right: 1rem;
+  font-weight: 700;
+  margin-right: 0.9rem;
+  flex-shrink: 0;
 }
+
+.review_house_duration_card > .card_date > span:first-child {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--brand-teal, #079992);
+}
+
+.review_house_duration_card > .card_date > span:last-child {
+  font-size: 1.15rem;
+  color: #111827;
+}
+
 .review_house_duration_card > div {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-.review_house_note {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1rem;
-}
-.review_house_note > div {
-  display: flex;
-  margin-bottom: 0.2rem;
-}
-.review_house_note > div > img {
-  height: 1.5rem;
-  padding: .25rem;
-  border: 1px solid #ddd;
-  margin-right: 0.5rem;
-}
-.review_house_note > div > p {
-  color: #666;
   font-size: 0.9rem;
 }
-.review_house_read_more {
-  font-size: bold;
-  color: slateblue;
-  cursor: pointer;
+
+.review_house_duration_card > div > span:first-child {
+  font-weight: 600;
+  color: #111827;
 }
 
- 
+.review_house_duration_card > div > span:last-child {
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.review_house_note {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.review_house_note > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #eef0f3;
+  border-radius: 0.75rem;
+}
+
+.review_house_note > div > img {
+  height: 2rem;
+  width: 2rem;
+  padding: 0.3rem;
+  border-radius: 0.5rem;
+  background: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.review_house_note > div > p {
+  color: #374151;
+  font-size: 0.88rem;
+  margin: 0;
+}

@@ -38,8 +38,8 @@ const ReviewHouse = ({ process, setProcess, searchItem }) => {
   }
 
   return (
-    <div className="review_house">
-      <h3>Review house rules </h3>
+    <div className="review_house order_step_card">
+      <h3>Review house rules</h3>
       <h5>
         {nights} {nights === 1 ? 'night' : 'nights'} in{' '}
         {searchItem?.location || 'Dhaka'}
@@ -52,7 +52,7 @@ const ReviewHouse = ({ process, setProcess, searchItem }) => {
           </div>
           <div>
             <span>{moment(searchItem?.arrival).format('dddd')} check-in</span>
-            <span>After 12:00PM</span>
+            <span>After 12:00 PM</span>
           </div>
         </div>
         <div className="review_house_duration_card">
@@ -64,13 +64,16 @@ const ReviewHouse = ({ process, setProcess, searchItem }) => {
             <span>
               {moment(searchItem?.departure).format('dddd')} check-out
             </span>
-            <span>Before 11:00AM</span>
+            <span>Before 11:00 AM</span>
           </div>
         </div>
       </div>
-      <p className="mb-4">Self check-in with building staff</p>
-      <p style={{ borderBottom: '1px solid gray' }}></p>
-      <h5 className="mb-0">Things to keep in mind</h5>
+      <p className="text-secondary small mb-3">
+        <i className="fas fa-key me-2 text-success"></i>
+        Self check-in with building staff
+      </p>
+      <hr className="my-3" />
+      <h5 className="fw-bold mb-1">Things to keep in mind</h5>
       <div className="review_house_note">
         {noteData.map((item) => (
           <div key={item._id}>
@@ -79,17 +82,15 @@ const ReviewHouse = ({ process, setProcess, searchItem }) => {
           </div>
         ))}
       </div>
-      <div className="review_house_read_more">
-        <strong>Read More</strong>
-        <i className="fas fa-chevron-down"></i>
+      <div className="mt-4 d-flex justify-content-end">
+        <button
+          type="button"
+          className="btn-gradiant"
+          onClick={() => setProcess({ ...process, reviewHouse: true })}
+        >
+          Agree and continue
+        </button>
       </div>
-      <button
-        type="button"
-        className="btn-gradiant my-4"
-        onClick={() => setProcess({ ...process, reviewHouse: true })}
-      >
-        Agree and continue
-      </button>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 .payment_area {
-  border: 1.5px solid #d1d5db;
-  border-radius: 0.85rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 0.9rem;
   padding: 1.15rem;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -21,13 +21,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.payment_radio_label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  margin: 0;
+}
+
+.payment_radio_label input {
+  accent-color: var(--brand-teal, #079992);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
 }
 
 .payment_credit_header_img {
-  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .payment_credit_header_img > img {
   height: 1.5rem;
-  margin-left: 0.5rem;
+  object-fit: contain;
 }

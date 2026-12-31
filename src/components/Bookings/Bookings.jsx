@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container, Row, Col, Modal } from 'react-bootstrap';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
 import moment from 'moment';
@@ -13,6 +13,7 @@ const Bookings = ({ user }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [deletingId, setDeletingId] = useState('');
+  const [bookingToCancel, setBookingToCancel] = useState(null);
 
   const fetchBookings = useCallback(async () => {
     if (!user?.email) {
@@ -41,7 +42,9 @@ const Bookings = ({ user }) => {
     fetchBookings();
   }, [fetchBookings]);
 
-  const handleCancelBooking = async (bookingId) => {
+  const handleConfirmCancel = async () => {
+    if (!bookingToCancel) return;
+    const bookingId = bookingToCancel._id;
     setDeletingId(bookingId);
     try {
       const res = await fetch(`${API_URL}/api/booking/${bookingId}`, {
@@ -51,8 +54,10 @@ const Bookings = ({ user }) => {
         throw new Error('Failed to cancel booking');
       }
       setBookings((prev) => prev.filter((item) => item._id !== bookingId));
+      setBookingToCancel(null);
     } catch (err) {
       setError(err.message || 'Could not cancel booking');
+      setBookingToCancel(null);
     } finally {
       setDeletingId('');
     }
@@ -120,10 +125,10 @@ const Bookings = ({ user }) => {
                       <button
                         type="button"
                         disabled={deletingId === booking._id}
-                        onClick={() => handleCancelBooking(booking._id)}
+                        onClick={() => setBookingToCancel(booking)}
                         className="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-semibold"
                       >
-                        {deletingId === booking._id ? 'Cancelling...' : 'Cancel'}
+                        Cancel
                       </button>
                     </div>
                     <h5 className="fw-bold mt-3 mb-1">
@@ -166,6 +171,53 @@ const Bookings = ({ user }) => {
           </Row>
         )}
       </Container>
+
+      <Modal
+        show={Boolean(bookingToCancel)}
+        onHide={() => !deletingId && setBookingToCancel(null)}
+        centered
+      >
+        <Modal.Header closeButton={!deletingId}>
+          <Modal.Title className="fw-bold fs-5">
+            Cancel Reservation?
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p className="mb-2">
+            Are you sure you want to cancel your booking for{' '}
+            <strong>
+              {bookingToCancel?.hotel?.[0]?.title || 'this stay'}
+            </strong>
+            ?
+          </p>
+          {bookingToCancel?.arrival && (
+            <p className="text-secondary small mb-0">
+              {moment(bookingToCancel.arrival).format('MMM DD')} –{' '}
+              {moment(bookingToCancel.departure).format('MMM DD, YYYY')} ·{' '}
+              {bookingToCancel.address} ·{' '}
+              <strong>${bookingToCancel.totalPrice}</strong>
+            </p>
+          )}
+        </Modal.Body>
+        <Modal.Footer className="border-0 pt-0">
+          <button
+            type="button"
+            disabled={Boolean(deletingId)}
+            className="btn-outline"
+            onClick={() => setBookingToCancel(null)}
+          >
+            Keep Booking
+          </button>
+          <button
+            type="button"
+            disabled={Boolean(deletingId)}
+            className="btn btn-danger rounded-pill px-4 fw-semibold"
+            onClick={handleConfirmCancel}
+          >
+            {deletingId ? 'Cancelling...' : 'Yes, Cancel Booking'}
+          </button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };

@@ -80,17 +80,20 @@ const OrderProcess = ({ hotels, authentication }) => {
   };
 
   return (
-    <div>
+    <div className="order_process_page">
       <Container>
         <SecondaryHeader />
         <TabBar process={process} setProcess={setProcess} />
-        <Row>
+        <Row className="g-4 align-items-start">
           <Col md={7}>
             {process.reviewHouse && process.whoComing && process.payment ? (
-              <Success process={process} setProcess={setProcess} />
+              <Success />
             ) : process.reviewHouse && process.whoComing ? (
               <Payment
                 onConfirmPayment={handleConfirmPayment}
+                onBack={() =>
+                  setProcess((prev) => ({ ...prev, whoComing: false }))
+                }
                 loading={bookingLoading}
                 error={bookingError}
               />
@@ -111,11 +114,13 @@ const OrderProcess = ({ hotels, authentication }) => {
             )}
           </Col>
           <Col md={5}>
-            <ReserveForm
-              match={hotels.selectedHotel}
-              searchItem={hotels.searchItem}
-              show={false}
-            />
+            <div className="order_reserve_sticky">
+              <ReserveForm
+                match={hotels.selectedHotel}
+                searchItem={hotels.searchItem}
+                show={false}
+              />
+            </div>
           </Col>
         </Row>
       </Container>

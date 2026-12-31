@@ -8,14 +8,16 @@ const WhoComing = ({ process, setProcess, message, setMessage, user }) => {
   };
 
   return (
-    <div className="who_coming_page">
-      <h5>Traveling for work? </h5>
+    <div className="who_coming_page order_step_card">
+      <h3 className="fw-bold mb-1">Who&apos;s coming?</h3>
       <div className="who_coming_page_info">
         <div>
-          <p>Say hello to your host</p>
-          <p>Let Rowdra know a little about yourself and why you&apos;re coming.</p>
+          <p className="fw-semibold mb-1">Say hello to your host</p>
+          <p className="text-secondary small mb-0">
+            Let Rowdra know a little about yourself and why you&apos;re coming.
+          </p>
         </div>
-        <div>
+        <div className="who_coming_user">
           <img
             className="user_photo"
             src={
@@ -24,22 +26,33 @@ const WhoComing = ({ process, setProcess, message, setMessage, user }) => {
             }
             alt={user?.displayName || 'User'}
           />
-          <p>{user?.displayName || user?.email || 'Guest'}</p>
+          <small className="fw-semibold text-secondary">
+            {user?.displayName || user?.email || 'Guest'}
+          </small>
         </div>
       </div>
       <form onSubmit={handleSubmit}>
         <textarea
           onChange={(e) => setMessage(e.target.value)}
           value={message}
-          className="w-100 p-2"
+          className="who_coming_textarea"
           name="message"
           id="message"
-          rows="8"
+          rows="6"
           placeholder="Hello Rowdra! Can't wait to spend a few nights in your home."
         />
-        <button type="submit" className="btn-gradiant mt-3">
-          Continue
-        </button>
+        <div className="mt-4 d-flex justify-content-between align-items-center">
+          <button
+            type="button"
+            className="btn-outline"
+            onClick={() => setProcess({ ...process, reviewHouse: false })}
+          >
+            Back
+          </button>
+          <button type="submit" className="btn-gradiant">
+            Continue
+          </button>
+        </div>
       </form>
     </div>
   );

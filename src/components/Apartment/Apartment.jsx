@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Avatar } from "@mui/material";
 import "./Apartment.css";
 import SecondaryHeader from "../Header/SecondaryHeader";
 import { Col, Container, Row } from "react-bootstrap";
@@ -56,6 +57,9 @@ const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
     },
   ];
 
+  const hostName =
+    userData?.user?.displayName || userData?.user?.email || "Host";
+
   return (
     <div className="apartment">
       <Container>
@@ -75,21 +79,21 @@ const Apartment = ({ hotels, userData, fetchHotels, handleSelectHotel }) => {
               <Col md={6} className="ps-md-5">
                 <div className="apartment_header">
                   <h4>{match.title}</h4>
-                  <div className="d-flex flex-column align-items-center">
-                    {userData?.user?.photoURL ? (
-                      <img
-                        src={userData.user.photoURL}
-                        alt={userData.user.displayName || "user"}
-                      />
-                    ) : (
-                      <img
-                        src="https://cdn1.iconfinder.com/data/icons/diversity-avatars-volume-01-circles/64/hipster-beard-man-white-512.png"
-                        alt="user profile"
-                      />
-                    )}
-                    <span style={{ marginBottom: "-2rem" }}>
-                      {userData?.user?.displayName || "Host"}
-                    </span>
+                  <div className="apartment_host_badge">
+                    <Avatar
+                      src={userData?.user?.photoURL || undefined}
+                      alt={hostName}
+                      sx={{
+                        width: 56,
+                        height: 56,
+                        bgcolor: "#079992",
+                        border: "2px solid #2bde8c",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {hostName.charAt(0).toUpperCase()}
+                    </Avatar>
+                    <span className="apartment_host_name">{hostName}</span>
                   </div>
                 </div>
                 <div className="apartment_search_info">

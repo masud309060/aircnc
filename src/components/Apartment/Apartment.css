@@ -31,16 +31,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   margin: 1.25rem 0;
 }
 
-.apartment_header > div > img {
-  height: 4rem;
-  width: 4rem;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--brand-start, #2bde8c);
-  margin: 0;
+.apartment_host_badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  max-width: 110px;
+  text-align: center;
+}
+
+.apartment_host_name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+  word-break: break-word;
 }
 
 .apartment_search_info {
