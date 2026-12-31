@@ -1,4 +1,3 @@
-import React from "react";
 import ExperienceItem from "./ExperienceItem";
 import CarouselModule from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -29,9 +28,12 @@ const Experiences = ({ experiences }) => {
       <div className="experiences row g-3">
         {[1, 2, 3, 4].map((n) => (
           <div className="col-6 col-md-3" key={n}>
-            <div className="skeleton-card" style={{ height: "130px" }} />
-            <div className="skeleton-card mt-2" style={{ height: "16px", width: "70%" }} />
-            <div className="skeleton-card mt-1" style={{ height: "14px", width: "50%" }} />
+            <div className="p-2 border rounded-3 bg-white shadow-sm">
+              <div className="skeleton-card" style={{ height: "130px" }} />
+              <div className="skeleton-card mt-2" style={{ height: "12px", width: "45%" }} />
+              <div className="skeleton-card mt-2" style={{ height: "16px", width: "85%" }} />
+              <div className="skeleton-card mt-2" style={{ height: "12px", width: "60%" }} />
+            </div>
           </div>
         ))}
       </div>

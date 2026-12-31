@@ -1,4 +1,3 @@
-import React from 'react';
 import CarouselModule from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
 import { Link } from 'react-router-dom';
@@ -30,9 +29,12 @@ const HomesCard = ({ homes }) => {
       <div className="homes_card_main row g-3">
         {[1, 2, 3].map((n) => (
           <div className="col-12 col-md-4" key={n}>
-            <div className="skeleton-card" style={{ height: '160px' }} />
-            <div className="skeleton-card mt-2" style={{ height: '16px', width: '75%' }} />
-            <div className="skeleton-card mt-1" style={{ height: '14px', width: '50%' }} />
+            <div className="p-2 border rounded-3 bg-white shadow-sm">
+              <div className="skeleton-card" style={{ height: '160px' }} />
+              <div className="skeleton-card mt-2" style={{ height: '12px', width: '48%' }} />
+              <div className="skeleton-card mt-2" style={{ height: '16px', width: '82%' }} />
+              <div className="skeleton-card mt-2" style={{ height: '12px', width: '55%' }} />
+            </div>
           </div>
         ))}
       </div>
